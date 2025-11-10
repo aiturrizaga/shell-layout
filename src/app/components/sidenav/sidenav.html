@@ -1,0 +1,29 @@
+<div class="border-b border-gray-200 px-4 py-2">
+    <div class="flex items-center justify-center">
+        @if (!collapsed()) {
+    <img src="https://wowperu.pe/_astro/internet-hogar-wow-peru.lf6fogPl.svg" alt="logo">
+    } @else {
+    <img src="https://wowperu.pe/images/logo-wow-big.png" alt="logo" class="h-8">
+    }
+    </div>
+</div>
+
+<div class="border-b border-gray-200 px-4 py-2">
+    <p class="text-lg">CRM</p>
+</div>
+
+<mat-nav-list class="!px-1 !mb-12">
+    @for (item of menuItems(); track $index) {
+    <a mat-list-item [routerLink]="item.route" routerLinkActive="selected-menu-item" #rla="routerLinkActive"
+        [activated]="rla.isActive">
+        <mat-icon matListItemIcon>{{item.icon}}</mat-icon>
+        @if (!collapsed()) {
+        <span matListItemTitle>{{item.label}}</span>
+        }
+    </a>
+    }
+</mat-nav-list>
+
+<div class="absolute bottom-1 w-full bg-gray-50 border-t border-gray-200 pt-1">
+    <ng-content></ng-content>
+</div>

@@ -1,0 +1,33 @@
+<div class="shell-container">
+    <mat-sidenav-container>
+        <mat-sidenav opened mode="side" [style.width]="sideNavWidth()">
+            <wow-sidenav [collapsed]="collapsed()">
+                <div class="flex items-center px-4" [class.justify-center]="collapsed()">
+                    <button type="button" matIconButton (click)="collapsed.set(!collapsed())">
+                        @if (!collapsed()) {
+                        <mat-icon>chevron_left</mat-icon>
+                        } @else {
+                        <mat-icon>chevron_right</mat-icon>
+                        }
+                    </button>
+                </div>
+            </wow-sidenav>
+        </mat-sidenav>
+
+        <mat-sidenav-content [style.margin-left]="sideNavWidth()">
+            <mat-toolbar>
+                <button type="button" matIconButton>
+                    <mat-icon>menu</mat-icon>
+                </button>
+                <div class="flex-1">
+                    <span>Demo</span>
+                </div>
+                <span>User</span>
+            </mat-toolbar>
+
+            <main class="content">
+                <router-outlet />
+            </main>
+        </mat-sidenav-content>
+    </mat-sidenav-container>
+</div>
